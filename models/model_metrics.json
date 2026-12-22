@@ -1,0 +1,65 @@
+{
+  "accuracyClaim": null,
+  "accuracyNote": "Shipped species model has no unbiased held-out accuracy claim (it likely trained on the extracted dataset). Retrained candidate v2 measured top-1 84.94% on held-out test (n=830) but is NOT shipped because it failed field-style samples.",
+  "evaluatedImages": 10,
+  "externalSpeciesActive": 0,
+  "localCrops": 3,
+  "localSpecies": 12,
+  "localWeeds": 9,
+  "nonPlantCorrectlyRejected": 4,
+  "nonPlantRejection": "4/6",
+  "rejectionFailures": [
+    "synthetic soil-brown noise",
+    "synthetic artificial-plant-like shapes"
+  ],
+  "samplePhotos": 4,
+  "samplePhotosCorrectTopLabel": 4,
+  "schemaNote": "Honest, measured values only. Optional fields render in Analytics only when present with real values: datasetCounts (object of class -> image count), testAccuracy (0-1, held-out test set only), gateMetrics (object, e.g. artificialRecall / artificialPrecision / evaluatedImages), perClass (object). Do not add invented numbers.",
+  "source": "docs/model-evaluation.md (dataset extraction + retraining + fake gate, 2026-12-22)",
+  "syntheticNonPlantImages": 6,
+  "thresholds": {
+    "artificialGate": 0.6,
+    "highConfidence": 0.75,
+    "plantProbability": 0.5,
+    "possibleConfidence": 0.6
+  },
+  "datasetCounts": {
+    "Black-grass": 309,
+    "Charlock": 452,
+    "Cleavers": 335,
+    "Common Chickweed": 713,
+    "Common wheat": 252,
+    "Fat Hen": 538,
+    "Loose Silky-bent": 762,
+    "Maize": 257,
+    "Scentless Mayweed": 607,
+    "Shepherd\u2019s Purse": 274,
+    "Small-flowered Cranesbill": 576,
+    "Sugar beet": 463
+  },
+  "datasetTotalImages": 5538,
+  "datasetSplit": "train 3878 / val 830 / test 830 (seed 42)",
+  "candidateV2": {
+    "architecture": "MobileNetV2 alpha 0.5, 128px",
+    "heldOutTestTop1": 0.8494,
+    "heldOutTestTop3": 0.9783,
+    "macroF1": 0.839,
+    "testImages": 830,
+    "shipped": false,
+    "reasonNotShipped": "Candidate failed 4/4 field-style sample photos (old model 4/4 top label); kept old live model until field-domain data is collected.",
+    "oldModelOnSameTest": {
+      "top1": 0.8361,
+      "top3": 0.9699,
+      "macroF1": 0.801,
+      "biasNote": "Old model likely trained on this dataset incl. test images; numbers biased in its favour."
+    }
+  },
+  "gateMetrics": {
+    "synthetic artificial flagged (n=400)": 1.0,
+    "real seedling false-positive (n=830)": 0.0,
+    "non-plant flagged fake (n=800)": 0.0,
+    "real sample photos flagged": "0/4",
+    "real artificial photos in training": 0,
+    "limit": "Synthetic artificial training only; does not detect all fake plants."
+  }
+}
